@@ -4,7 +4,7 @@
 
 Rust：`cargo test --manifest-path src-tauri/Cargo.toml`。单测示例：`cargo test --manifest-path src-tauri/Cargo.toml store::tests::accepts_normal_git_dir`。测试在 `src-tauri/src/git/`（status/provider 解析、工作区 porcelain/hunk）与 `store.rs`（`.git` 合法性）。
 
-目前没有前端组件 E2E；没有 ESLint 脚本。
+全部检查：`bash scripts/check.sh`。下面的命令用于开发中快速反馈。目前没有前端组件 E2E；没有 ESLint 脚本。
 
 ## Per-change verification
 

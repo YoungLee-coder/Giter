@@ -5,15 +5,14 @@ description: Review a pull request for Giter using code-reviewer and security-au
 
 # Review PR
 
-Review a pull request against project conventions and security rules.
+标准见 `REVIEW.md`。
 
-## Steps
+1. 取得 PR 的 diff 和 CI 状态（`gh pr diff`、`gh pr checks`）；本地分支则对比 `main`。
+2. 并行调用：
+   - `code-reviewer`：总是。
+   - `security-auditor`：碰到 git 写入、删除、扫描、凭据或 capabilities 时。
+   - `architect`：新增模块、IPC 命令或跨层依赖时。
+3. 自己读代码核实每条 P0 / P1，去掉重复和不成立的。
+4. 按严重程度汇总，给出能否合并的结论。CI 没通过或没跑，也要写明。
 
-1. **Get the diff**: `git diff` against the branch base, or read the PR description and changed files.
-2. **Run code-reviewer**: invoke the `code-reviewer` subagent on the diff. It checks against `.ai/coding-style.md` and `.ai/workflow.md`.
-3. **Run security-auditor** (if applicable): invoke the `security-auditor` subagent on the diff. It checks against `.ai/security.md`. Skip if the change is documentation-only or has no security-relevant code.
-4. **Run architect** (if structural): invoke the `architect` subagent on the diff. It checks against `.ai/architecture.md`. Skip if the change is a small fix with no cross-layer impact.
-5. **Synthesize**: combine the findings from all agents. Present a summary with P0/P1/P2 items and a final verdict.
-6. **Verification check**: confirm the commands from `.ai/workflow.md` Verification section were run for the change types involved.
-
-If the PR bumps version, all three of `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` must match, and `CHANGELOG.md` needs a `## [{version}]` section. Confirm `en.json` / `zh-CN.json` keys stay in sync. Flag any disk-deleting remove path or non-ff git write.
+只有用户要求时才把评论发到 GitHub。

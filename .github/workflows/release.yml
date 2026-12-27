@@ -68,8 +68,15 @@ jobs:
             echo EOF
           } >> "$GITHUB_OUTPUT"
 
-  publish-tauri:
+  check:
     needs: check-version
+    if: needs.check-version.outputs.should_release == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  publish-tauri:
+    needs: [check-version, check]
     if: needs.check-version.outputs.should_release == 'true'
     permissions:
       contents: write

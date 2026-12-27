@@ -5,13 +5,15 @@ description: Implement a new feature in Giter, following project conventions fro
 
 # Implement Feature
 
-Implement a new feature following the conventions defined in `.ai/`:
+目标：功能可用，有对应测试，`bash scripts/check.sh` 通过。
 
-1. **Read project context**: `.ai/project.md` (what this is), `.ai/architecture.md` (where things go), `.ai/coding-style.md` (how to write), `.ai/workflow.md` (commands and verification).
-2. **Plan the change**: identify which files to modify, which layers are involved, which conventions apply.
-3. **Implement**: write the code following `.ai/coding-style.md` conventions. Use the helpers and patterns documented there, not raw alternatives.
-4. **Verify**: run the commands from `.ai/workflow.md` Verification section for the change type you made. If there are tests in `.ai/testing.md` for the area you touched, run those too.
-5. **Review**: if the change is non-trivial, invoke the code-reviewer and/or architect subagent before considering it done.
-6. **Memory**: if you discovered a stable convention or gotcha missing from `.ai/`, propose saving it (confirm before writing — see `/giter-remember`).
+先判断属于哪条车道（`.ai/project.md`）：批量操作只能 fetch 和快进；会改写工作区或历史的功能只能放在单仓库工作区。
 
-New IPC: add the command in `src-tauri/src/commands.rs`, register it in `src-tauri/src/lib.rs`, and expose it on `api` in `src/lib/tauri.ts` with matching camelCase types. User-facing copy must land in both `src/i18n/locales/en.json` and `zh-CN.json`. Git/gh 只放在 `src-tauri/src/git/`。舱队批量路径禁止 stash / merge / rebase；工作区写入必须走 git 模块封装。不要删除用户磁盘上的仓库目录。
+容易漏的联动：
+
+- **新 IPC 命令**改三处：`src-tauri/src/commands.rs` 实现、`src-tauri/src/lib.rs` 注册、`src/lib/tauri.ts` 的 `api` 暴露（类型用 camelCase 对齐）。`pnpm dev` 要能预览时，再补 `src/dev/browserMock.ts`。
+- **用户可见文案**同时改 `src/i18n/locales/en.json` 和 `zh-CN.json`；后端进度消息在 `src/i18n/messages.ts` 映射。
+- **git/gh 调用**写在 `src-tauri/src/git/`，解析逻辑配 Rust 单测。
+- **破坏性操作**在前端二次确认。
+
+用户能感知的改动记入 `CHANGELOG.md` 的 `## [Unreleased]`。
