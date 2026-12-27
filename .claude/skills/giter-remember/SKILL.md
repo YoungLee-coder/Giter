@@ -23,22 +23,15 @@ Project memory lives in `.ai/` — shared by Claude Code, opencode, and Cursor. 
 | Build / test / lint / format commands, verification steps, release, GitHub ops | `.ai/workflow.md`                                         |
 | Test framework, run-one-test, per-area test commands                           | `.ai/testing.md`                                          |
 | Repo map, layers, entry points, hotspot files                                  | `.ai/architecture.md`                                     |
-| Safety, auth, destructive ops, secrets                                         | `.ai/security.md` (create only if applicable)             |
+| Safety, auth, destructive ops, secrets                                         | `.ai/security.md`                                         |
 | Project background, response language                                          | `.ai/project.md`                                          |
 | Personal or machine-only preference                                            | `CLAUDE.local.md` / `AGENTS.local.md` (gitignored)        |
 | Cursor-only agent behavior (not a shared project fact)                         | `.cursor/rules/project-context.mdc` Cursor-specific notes |
 
-If `.ai/security.md` does not exist and the memory is safety-related, ask whether to create it before writing.
+## What is worth saving
 
-## Proactive proposals (during any work)
+- Facts the code does not show and that will recur. Skip one-off task details and folder descriptions, which go stale.
+- Write each rule with its reason, so it is clear when it does not apply.
+- If a tool can enforce it, propose a check in `scripts/check.sh`, a hook, or a deny rule instead of prose. Review criteria go in `REVIEW.md`.
 
-When you notice a **stable** fact missing from `.ai/` that would help future agents — a convention, command, gotcha, layer boundary, or verification step — **pause and ask**:
-
-> I noticed: "<fact in one sentence>". Should I add this to project memory (`.ai/<file>.md`)?
-
-- Ask only for facts likely to recur; skip one-off task details.
-- One proposal at a time; don't batch without confirmation.
-- If the user says yes, follow the user-invoked workflow (draft → confirm → write).
-- If the user declines, continue without saving.
-
-Prefer adding gotchas to `.ai/coding-style.md` with a one-line why. Git/disk/token safety goes to `.ai/security.md`. Keep entries imperative and path-specific (e.g. `src/lib/tauri.ts`, `src-tauri/src/git/`).
+If you notice such a fact during other work, finish the task first, then propose it in one sentence with the target file.
